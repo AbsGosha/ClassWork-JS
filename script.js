@@ -1002,9 +1002,37 @@
 // console.log(numbers.some(num => num%2!==0))
 // console.log(numbers.every(num => num%2!==0))
 
-let numbers = [1,5,2,16,17,58]
-let sum = 0
-for(let num of numbers){
-    sum+=num
-}
+// const students = [
+//     {name: "anna", grades:[5,4,5,5]},
+//     {name: "ivan", grades:[3,4,3,4]},
+//     {name: "masha", grades:[2,5,5,4]},
+//     {name: "petr", grades:[2,3,4,2]},
+// ]
+// console.log(students.map(st => st.name))
+// console.log(students.find(st=>st.name === "masha"))
+// console.log(students.filter(st=> st.grades.every(mark => mark >=4)))
+// console.log(students.filter(st => st.grades.some(mark => mark === 2)))
+
+const cart = [
+    {title: "laptop", price: 1000, quantity:1},
+    {title: "mouse", price: 50, quantity:2},
+    {title: "keybord", price: 100, quantity:1},
+    {title: "cover", price: 20, quantity:3},
+]
+const sum = cart.reduce((acc,num)=>{
+    return acc+(num.price * num.quantity)
+},0)
 console.log(sum)
+console.log(cart.map(titles=>titles.title))
+console.log(cart.filter(prices=>prices.price >= 50))
+console.log(cart.filter(mouses => mouses.title === "mouse"))
+if (cart.filter(prices => prices.price >= 500)){
+    console.log(true)
+}else{console.log(false)}
+if(cart.filter(col => col.quantity>=2)){
+    console.log(true)
+}else{console.log(false)}
+const sumn = cart.reduce((acc,num)=>{
+    return acc+num.quantity
+},0)
+console.log(sumn)
