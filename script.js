@@ -1013,26 +1013,116 @@
 // console.log(students.filter(st=> st.grades.every(mark => mark >=4)))
 // console.log(students.filter(st => st.grades.some(mark => mark === 2)))
 
-const cart = [
-    {title: "laptop", price: 1000, quantity:1},
-    {title: "mouse", price: 50, quantity:2},
-    {title: "keybord", price: 100, quantity:1},
-    {title: "cover", price: 20, quantity:3},
-]
-const sum = cart.reduce((acc,num)=>{
-    return acc+(num.price * num.quantity)
-},0)
-console.log(sum)
-console.log(cart.map(titles=>titles.title))
-console.log(cart.filter(prices=>prices.price >= 50))
-console.log(cart.filter(mouses => mouses.title === "mouse"))
-if (cart.filter(prices => prices.price >= 500)){
-    console.log(true)
-}else{console.log(false)}
-if(cart.filter(col => col.quantity>=2)){
-    console.log(true)
-}else{console.log(false)}
-const sumn = cart.reduce((acc,num)=>{
-    return acc+num.quantity
-},0)
-console.log(sumn)
+// const cart = [
+//     {title: "laptop", price: 1000, quantity:1},
+//     {title: "mouse", price: 50, quantity:2},
+//     {title: "keybord", price: 100, quantity:1},
+//     {title: "cover", price: 20, quantity:3},
+// ]
+// const sum = cart.reduce((acc,num)=>{
+//     return acc+(num.price * num.quantity)
+// },0)
+// console.log(sum)
+// console.log(cart.map(titles=>titles.title))
+// console.log(cart.filter(prices=>prices.price >= 50))
+// console.log(cart.filter(mouses => mouses.title === "mouse"))
+// if (cart.filter(prices => prices.price >= 500)){
+//     console.log(true)
+// }else{console.log(false)}
+// if(cart.filter(col => col.quantity>=2)){
+//     console.log(true)
+// }else{console.log(false)}
+// const sumn = cart.reduce((acc,num)=>{
+//     return acc+num.quantity
+// },0)
+// console.log(sumn)
+
+let area = ["-", "-", "-", "-", "-", "-", "-", "-", "-"];
+let winComb = [
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9],
+  [1, 4, 7],
+  [2, 5, 8],
+  [3, 6, 9],
+  [1, 5, 9],
+  [3, 5, 7],
+];
+
+let player = "x";
+function restart() {
+  area.fill("-");
+}
+function printArea() {
+  console.log(`
+        ${area[0]}${area[1]}${area[2]}
+        ${area[3]}${area[4]}${area[5]}
+        ${area[6]}${area[7]}${area[8]}`);
+}
+function switchPlayer() {
+  player = player === "x" ? "o" : "x";
+}
+// function move(position) {
+//     if (position < 1 || position > 9) {
+//         console.log("Неверное введеное значение");
+//         return;
+//     }  
+//     if (checkWin(player)) {
+//         console.log(`Игрок ${player} победил`);
+//         restart();
+//         return;
+//   }
+//   else {
+//     if (area[position - 1] === "-") {
+//       area[position - 1] = player;
+//       printArea();
+//       switchPlayer();
+//     } else {
+//       return console.log("Клетка занята");
+//     }
+//   }
+//     else {
+//     if (!area.includes("-")) {
+//       console.log("Ничья");
+//       restart();
+//       return;
+//     }
+//   }
+// }
+function move(position){
+    if(position < 1 || position > 9){
+        console.log("Неверно введенное значение")
+        return
+    }
+    else if(area[position-1] === '-'){
+        area[position-1] = player
+        if(checkWin(player)){
+            console.log(`Игрок ${player} победил`)
+            return
+        }
+        else{
+            printArea()
+            switchPlayer()
+        }
+    }
+    else{
+        console.log("Клетка занята")
+    }
+    if(!area.includes('-')){
+        if(checkWin(player)){
+            console.log(`Игрок ${player} победил`)
+            return
+        }
+        else{
+            console.log('Ничья')
+            restart()
+            return
+        }
+    }
+}
+function checkWin(player) {
+    return winComb.some((comb) => {
+    return comb.every((position) => area[position - 1] === player);
+  });
+}
+printArea();
