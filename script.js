@@ -1037,92 +1037,149 @@
 // },0)
 // console.log(sumn)
 
-let area = ["-", "-", "-", "-", "-", "-", "-", "-", "-"];
-let winComb = [
-  [1, 2, 3],
-  [4, 5, 6],
-  [7, 8, 9],
-  [1, 4, 7],
-  [2, 5, 8],
-  [3, 6, 9],
-  [1, 5, 9],
-  [3, 5, 7],
-];
+// let area = ["-", "-", "-", "-", "-", "-", "-", "-", "-"];
+// let winComb = [
+//   [1, 2, 3],
+//   [4, 5, 6],
+//   [7, 8, 9],
+//   [1, 4, 7],
+//   [2, 5, 8],
+//   [3, 6, 9],
+//   [1, 5, 9],
+//   [3, 5, 7],
+// ];
 
-let player = "x";
-function restart() {
-  area.fill("-");
-}
-function printArea() {
-  console.log(`
-        ${area[0]}${area[1]}${area[2]}
-        ${area[3]}${area[4]}${area[5]}
-        ${area[6]}${area[7]}${area[8]}`);
-}
-function switchPlayer() {
-  player = player === "x" ? "o" : "x";
-}
-// function move(position) {
-//     if (position < 1 || position > 9) {
-//         console.log("Неверное введеное значение");
-//         return;
-//     }  
-//     if (checkWin(player)) {
-//         console.log(`Игрок ${player} победил`);
-//         restart();
-//         return;
-//   }
-//   else {
-//     if (area[position - 1] === "-") {
-//       area[position - 1] = player;
-//       printArea();
-//       switchPlayer();
-//     } else {
-//       return console.log("Клетка занята");
-//     }
-//   }
-//     else {
-//     if (!area.includes("-")) {
-//       console.log("Ничья");
-//       restart();
-//       return;
-//     }
-//   }
+// let player = "x";
+// function restart() {
+//   area.fill("-");
 // }
-function move(position){
-    if(position < 1 || position > 9){
-        console.log("Неверно введенное значение")
-        return
+// function printArea() {
+//   console.log(`
+//         ${area[0]}${area[1]}${area[2]}
+//         ${area[3]}${area[4]}${area[5]}
+//         ${area[6]}${area[7]}${area[8]}`);
+// }
+// function switchPlayer() {
+//   player = player === "x" ? "o" : "x";
+// }
+// function move(position){
+//     if(position < 1 || position > 9){
+//         console.log("Неверно введенное значение")
+//         return
+//     }
+//     else if(area[position-1] === '-'){
+//         area[position-1] = player
+//         if(checkWin(player)){
+//             console.log(`Игрок ${player} победил`)
+//             return
+//         }
+//         else{
+//             printArea()
+//             switchPlayer()
+//         }
+//     }
+//     else{
+//         console.log("Клетка занята")
+//     }
+//     if(!area.includes('-')){
+//         if(checkWin(player)){
+//             console.log(`Игрок ${player} победил`)
+//             return
+//         }
+//         else{
+//             console.log('Ничья')
+//             restart()
+//             return
+//         }
+//     }
+// }
+// function checkWin(player) {
+//     return winComb.some((comb) => {
+//     return comb.every((position) => area[position - 1] === player);
+//   });
+// }
+// printArea();
+
+let tickets = [
+    {
+        id: 1,
+        user: 'Анна',
+        category: 'Оплата',
+        status: 'open',
+        priority: 'high'
+    },
+    {
+        id: 2,
+        user: 'Иван',
+        category: 'Техническая проблема',
+        status: 'closed',
+        priority: 'medium'
+    },
+    {
+        id: 3,
+        user: 'Мария',
+        category: 'Оплата',
+        status: 'open',
+        priority: 'medium'
+    },
+    {
+        id: 4,
+        user: 'Пётр',
+        category: 'Авторизация',
+        status: 'open',
+        priority: 'high'
+    },
+    {
+        id: 5,
+        user: 'Анна',
+        category: 'Авторизация',
+        status: 'closed',
+        priority: 'low'
+    },
+    {
+        id: 6,
+        user: 'Иван',
+        category: 'Оплата',
+        status: 'open',
+        priority: 'high'
+    },
+    {
+        id: 7,
+        user: 'Олег',
+        category: 'Техническая проблема',
+        status: 'closed',
+        priority: 'low'
+    },
+    {
+        id: 8,
+        user: 'Елена',
+        category: 'Оплата',
+        status: 'open',
+        priority: 'medium'
+    },
+    {
+        id: 9,
+        user: 'Дмитрий',
+        category: 'Авторизация',
+        status: 'closed',
+        priority: 'high'
+    },
+    {
+        id: 10,
+        user: 'Мария',
+        category: 'Техническая проблема',
+        status: 'open',
+        priority: 'high'
     }
-    else if(area[position-1] === '-'){
-        area[position-1] = player
-        if(checkWin(player)){
-            console.log(`Игрок ${player} победил`)
-            return
-        }
-        else{
-            printArea()
-            switchPlayer()
-        }
-    }
-    else{
-        console.log("Клетка занята")
-    }
-    if(!area.includes('-')){
-        if(checkWin(player)){
-            console.log(`Игрок ${player} победил`)
-            return
-        }
-        else{
-            console.log('Ничья')
-            restart()
-            return
-        }
-    }
+];
+let newArr = tickets.filter(ticket => ticket.status === 'open')
+console.log(newArr.map(info=>({
+    id: info.id,
+    user: info.user,
+    category: info.category
+})))
+function findTicket(tickets, id){
+    let newArr1 = tickets.find(info=> info.id === id)
+    console.log(newArr1)
 }
-function checkWin(player) {
-    return winComb.some((comb) => {
-    return comb.every((position) => area[position - 1] === player);
-  });
-}
-printArea();
+findTicket(tickets,2)
