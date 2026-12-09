@@ -1172,6 +1172,11 @@ let tickets = [
         priority: 'high'
     }
 ];
+let categories = [
+        'Оплата',
+        'Авторизация',
+        'Техническая проблема'
+    ];
 let newArr = tickets.filter(ticket => ticket.status === 'open')
 console.log(newArr.map(info=>({
     id: info.id,
@@ -1183,3 +1188,37 @@ function findTicket(tickets, id){
     console.log(newArr1)
 }
 findTicket(tickets,2)
+function hasUrgentTickets(tickets){
+    return tickets.some(op_hi => op_hi.status === 'open' && op_hi.priority === 'high')
+}
+console.log(hasUrgentTickets(tickets))
+function getTicketStats(tickets){
+    // let newArr2 = (tickets.filter(status=>status.status === 'open'))
+    // let newArr3 = (tickets.filter(status=>status.status === 'closed'))
+    // console.log(`Open status: ${newArr2.length}; Close status: ${newArr3.length}; All aplicaation: ${newArr2.length+newArr3.length}`)
+    let newArr2 = tickets.filter(app=>app.status === 'open')
+    let newArr3 = tickets.filter(app=>app.status === 'closed')
+    let newArr4 = newArr2.length + newArr3.length
+    let newObj = {
+        total: newArr4,
+        open: newArr2.length,
+        closed: newArr3.length,
+    }
+    console.log(newObj)
+}
+getTicketStats(tickets)
+function checkCategories(tickets, categories){
+    // for(let i of categories){
+    //     if(tickets.every(category=>category.category === i)){
+    //         return true
+    //     }
+    //     else{
+    //         return false
+    //     }
+    // }
+    if(tickets.every(category => categories.includes(category.category))){
+        return true
+    }
+    else{return false}
+}
+console.log(checkCategories(tickets, categories))
