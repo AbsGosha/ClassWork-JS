@@ -1100,125 +1100,172 @@
 // }
 // printArea();
 
-let tickets = [
-    {
-        id: 1,
-        user: 'Анна',
-        category: 'Оплата',
-        status: 'open',
-        priority: 'high'
-    },
-    {
-        id: 2,
-        user: 'Иван',
-        category: 'Техническая проблема',
-        status: 'closed',
-        priority: 'medium'
-    },
-    {
-        id: 3,
-        user: 'Мария',
-        category: 'Оплата',
-        status: 'open',
-        priority: 'medium'
-    },
-    {
-        id: 4,
-        user: 'Пётр',
-        category: 'Авторизация',
-        status: 'open',
-        priority: 'high'
-    },
-    {
-        id: 5,
-        user: 'Анна',
-        category: 'Авторизация',
-        status: 'closed',
-        priority: 'low'
-    },
-    {
-        id: 6,
-        user: 'Иван',
-        category: 'Оплата',
-        status: 'open',
-        priority: 'high'
-    },
-    {
-        id: 7,
-        user: 'Олег',
-        category: 'Техническая проблема',
-        status: 'closed',
-        priority: 'low'
-    },
-    {
-        id: 8,
-        user: 'Елена',
-        category: 'Оплата',
-        status: 'open',
-        priority: 'medium'
-    },
-    {
-        id: 9,
-        user: 'Дмитрий',
-        category: 'Авторизация',
-        status: 'closed',
-        priority: 'high'
-    },
-    {
-        id: 10,
-        user: 'Мария',
-        category: 'Техническая проблема',
-        status: 'open',
-        priority: 'high'
+// let tickets = [
+//     {
+//         id: 1,
+//         user: 'Анна',
+//         category: 'Оплата',
+//         status: 'open',
+//         priority: 'high'
+//     },
+//     {
+//         id: 2,
+//         user: 'Иван',
+//         category: 'Техническая проблема',
+//         status: 'closed',
+//         priority: 'medium'
+//     },
+//     {
+//         id: 3,
+//         user: 'Мария',
+//         category: 'Оплата',
+//         status: 'open',
+//         priority: 'medium'
+//     },
+//     {
+//         id: 4,
+//         user: 'Пётр',
+//         category: 'Авторизация',
+//         status: 'open',
+//         priority: 'high'
+//     },
+//     {
+//         id: 5,
+//         user: 'Анна',
+//         category: 'Авторизация',
+//         status: 'closed',
+//         priority: 'low'
+//     },
+//     {
+//         id: 6,
+//         user: 'Иван',
+//         category: 'Оплата',
+//         status: 'open',
+//         priority: 'high'
+//     },
+//     {
+//         id: 7,
+//         user: 'Олег',
+//         category: 'Техническая проблема',
+//         status: 'closed',
+//         priority: 'low'
+//     },
+//     {
+//         id: 8,
+//         user: 'Елена',
+//         category: 'Оплата',
+//         status: 'open',
+//         priority: 'medium'
+//     },
+//     {
+//         id: 9,
+//         user: 'Дмитрий',
+//         category: 'Авторизация',
+//         status: 'closed',
+//         priority: 'high'
+//     },
+//     {
+//         id: 10,
+//         user: 'Мария',
+//         category: 'Техническая проблема',
+//         status: 'open',
+//         priority: 'high'
+//     }
+// ];
+// let categories = [
+//         'Оплата',
+//         'Авторизация',
+//         'Техническая проблема'
+//     ];
+// let newArr = tickets.filter(ticket => ticket.status === 'open')
+// console.log(newArr.map(info=>({
+//     id: info.id,
+//     user: info.user,
+//     category: info.category
+// })))
+// function findTicket(tickets, id){
+//     let newArr1 = tickets.find(info=> info.id === id)
+//     console.log(newArr1)
+// }
+// findTicket(tickets,2)
+// function hasUrgentTickets(tickets){
+//     return tickets.some(op_hi => op_hi.status === 'open' && op_hi.priority === 'high')
+// }
+// console.log(hasUrgentTickets(tickets))
+// function getTicketStats(tickets){
+//     // let newArr2 = (tickets.filter(status=>status.status === 'open'))
+//     // let newArr3 = (tickets.filter(status=>status.status === 'closed'))
+//     // console.log(`Open status: ${newArr2.length}; Close status: ${newArr3.length}; All aplicaation: ${newArr2.length+newArr3.length}`)
+//     let newArr2 = tickets.filter(app=>app.status === 'open')
+//     let newArr3 = tickets.filter(app=>app.status === 'closed')
+//     let newArr4 = newArr2.length + newArr3.length
+//     let newObj = {
+//         total: newArr4,
+//         open: newArr2.length,
+//         closed: newArr3.length,
+//     }
+//     console.log(newObj)
+// }
+// getTicketStats(tickets)
+// function checkCategories(tickets, categories){
+//     // for(let i of categories){
+//     //     if(tickets.every(category=>category.category === i)){
+//     //         return true
+//     //     }
+//     //     else{
+//     //         return false
+//     //     }
+//     // }
+//     if(tickets.every(category => categories.includes(category.category))){
+//         return true
+//     }
+//     else{return false}
+// }
+// console.log(checkCategories(tickets, categories))
+
+const user = {
+    name: "anna",
+    age: 25,
+}
+try{
+    console.log(user.name.toUpperCase())
+    console.log(user.surname.toUpperCase())
+}
+catch(error){
+    console.log('Произошла ошибка')
+    console.log(error.name) // имя
+    console.log(error.message) // описание
+    console.log(error.stack) // место 
+}
+console.log("Программа завершена")
+
+// let name = prompt('Имя пользователя')
+// function registr(name){
+//     if(name.length < 2){
+//         throw new Error ('Короткое имя')
+//     }
+//     else{
+//         console.log(`Пользователь ${name} зарегистрирован`)
+//     }
+// }
+// try{
+//     registr(name)
+// }
+// catch (error){
+//     console.log(error.message)
+// }
+
+function sum (a,b){
+    if (typeof (a) !== 'number' || typeof(b) !== 'number'){
+        throw TypeError('Параметры должны быть числами')
     }
-];
-let categories = [
-        'Оплата',
-        'Авторизация',
-        'Техническая проблема'
-    ];
-let newArr = tickets.filter(ticket => ticket.status === 'open')
-console.log(newArr.map(info=>({
-    id: info.id,
-    user: info.user,
-    category: info.category
-})))
-function findTicket(tickets, id){
-    let newArr1 = tickets.find(info=> info.id === id)
-    console.log(newArr1)
-}
-findTicket(tickets,2)
-function hasUrgentTickets(tickets){
-    return tickets.some(op_hi => op_hi.status === 'open' && op_hi.priority === 'high')
-}
-console.log(hasUrgentTickets(tickets))
-function getTicketStats(tickets){
-    // let newArr2 = (tickets.filter(status=>status.status === 'open'))
-    // let newArr3 = (tickets.filter(status=>status.status === 'closed'))
-    // console.log(`Open status: ${newArr2.length}; Close status: ${newArr3.length}; All aplicaation: ${newArr2.length+newArr3.length}`)
-    let newArr2 = tickets.filter(app=>app.status === 'open')
-    let newArr3 = tickets.filter(app=>app.status === 'closed')
-    let newArr4 = newArr2.length + newArr3.length
-    let newObj = {
-        total: newArr4,
-        open: newArr2.length,
-        closed: newArr3.length,
+    else{
+        return a+b
     }
-    console.log(newObj)
 }
-getTicketStats(tickets)
-function checkCategories(tickets, categories){
-    // for(let i of categories){
-    //     if(tickets.every(category=>category.category === i)){
-    //         return true
-    //     }
-    //     else{
-    //         return false
-    //     }
-    // }
-    if(tickets.every(category => categories.includes(category.category))){
-        return true
-    }
-    else{return false}
+try{
+    sum('sd','qw')
 }
-console.log(checkCategories(tickets, categories))
+catch (error){
+    console.log(error)
+}
