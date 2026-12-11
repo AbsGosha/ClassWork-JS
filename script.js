@@ -1223,21 +1223,21 @@
 // }
 // console.log(checkCategories(tickets, categories))
 
-const user = {
-    name: "anna",
-    age: 25,
-}
-try{
-    console.log(user.name.toUpperCase())
-    console.log(user.surname.toUpperCase())
-}
-catch(error){
-    console.log('Произошла ошибка')
-    console.log(error.name) // имя
-    console.log(error.message) // описание
-    console.log(error.stack) // место 
-}
-console.log("Программа завершена")
+// const user = {
+//     name: "anna",
+//     age: 25,
+// }
+// try{
+//     console.log(user.name.toUpperCase())
+//     console.log(user.surname.toUpperCase())
+// }
+// catch(error){
+//     console.log('Произошла ошибка')
+//     console.log(error.name) // имя
+//     console.log(error.message) // описание
+//     console.log(error.stack) // место 
+// }
+// console.log("Программа завершена")
 
 // let name = prompt('Имя пользователя')
 // function registr(name){
@@ -1255,17 +1255,72 @@ console.log("Программа завершена")
 //     console.log(error.message)
 // }
 
-function sum (a,b){
-    if (typeof (a) !== 'number' || typeof(b) !== 'number'){
-        throw TypeError('Параметры должны быть числами')
+// function sum (a,b){
+//     if (typeof (a) !== 'number' || typeof(b) !== 'number'){
+//         throw TypeError('Параметры должны быть числами')
+//     }
+//     else{
+//         return a+b
+//     }
+// }
+// try{
+//     sum('sd','qw')
+// }
+// catch (error){
+//     console.log(error)
+// }
+
+// const user = {
+//     name: 'aleksey',
+//     age: 16
+// }
+// function chekUser(user){
+//     try{
+//         if (typeof(user.name) !== 'string'){
+//         throw new TypeError('Name need to be string')
+//     }
+//     if (user.name === ''){
+//         throw new Error('Enter name')
+//     }
+//     if(user.age < 18){
+//         throw new Error('Registration is available from the age 18')
+//     }
+//     console.log('Registration successed')
+//     }
+//     catch (error){
+//         console.log(error.message)
+//     }
+//     console.log('Check is already done')
+// }
+// chekUser(user)
+
+const product = {
+    name: 'laptop',
+    price: 50000,
+    quantity: 0,
+}
+function buyProduct(product){
+    try{
+        if(product.name === ''){
+            throw new Error('Name is not find')
+        }
+        if (typeof(product.price) !== 'number'){
+            throw new TypeError('Type error')
+        }
+        if(product.price <= 0){
+            throw new Error('The price should be higher')
+        }
+        if(product.quantity <= 0){
+            throw new Error('There is not item')
+        }
+        if (typeof(product.quantity) !== 'number'){
+            throw new TypeError('Type error')
+        }
+        console.log(product)
     }
-    else{
-        return a+b
+    catch (error){
+        console.log(error.message)
     }
+    console.log('Purchase is already done')
 }
-try{
-    sum('sd','qw')
-}
-catch (error){
-    console.log(error)
-}
+buyProduct(product)
