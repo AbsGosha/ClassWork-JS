@@ -1294,33 +1294,78 @@
 // }
 // chekUser(user)
 
-const product = {
-    name: 'laptop',
-    price: 50000,
-    quantity: 0,
+// const product = {
+//     name: 'laptop',
+//     price: 50000,
+//     quantity: 0,
+// }
+// function buyProduct(product){
+//     try{
+//         if(product.name === ''){
+//             throw new Error('Name is not find')
+//         }
+//         if (typeof(product.price) !== 'number'){
+//             throw new TypeError('Type error')
+//         }
+//         if(product.price <= 0){
+//             throw new Error('The price should be higher')
+//         }
+//         if(product.quantity <= 0){
+//             throw new Error('There is not item')
+//         }
+//         if (typeof(product.quantity) !== 'number'){
+//             throw new TypeError('Type error')
+//         }
+//         console.log(product)
+//     }
+//     catch (error){
+//         console.log(error.message)
+//     }
+//     console.log('Purchase is already done')
+// }
+// buyProduct(product)
+
+// fetch('https://jsonplaceholder.typicode.com/users')
+//     .then(result => result.json()) // преобразование json в js
+//     .then(info => console.log(info[0].name))
+//     .catch(error => console.log(error))
+
+// let newUser = {
+//     name: 'bob',
+//     age: 45,
+// }
+// fetch('https://jsonplaceholder.typicode.com/users', {
+//     method: 'POST',
+//     headers: {
+//         'Content-type' : 'application/json; charset=UTF-8',
+//     },
+//     body: JSON.stringify(newUser)
+// })
+//     .then(result => result.json())
+//     .then(info => console.log(info))
+
+// fetch('https://jsonplaceholder.typicode.com/users/11', {
+//     method: 'PATCH',
+//     headers: {
+//         'Content-type' : 'application/json; charset=UTF-8',
+//     },
+//     body: JSON.stringify({
+//         age: 20
+//     })
+// })
+//     .then(result => result.json())
+//     .then(info => console.log(info))
+
+// fetch('https://jsonplaceholder.typicode.com/users', {
+//     method: 'DELETE',
+// })
+//     .then(result => result.json())
+//     .then(info => console.log(info))
+
+async function getUsers() {
+    let response = await fetch('https://jsonplaceholder.typicode.com/users')
+    let info = await response.json()
+    let newData = info.filter(user => user.name.startsWith('C'))
+    console.log(info)
 }
-function buyProduct(product){
-    try{
-        if(product.name === ''){
-            throw new Error('Name is not find')
-        }
-        if (typeof(product.price) !== 'number'){
-            throw new TypeError('Type error')
-        }
-        if(product.price <= 0){
-            throw new Error('The price should be higher')
-        }
-        if(product.quantity <= 0){
-            throw new Error('There is not item')
-        }
-        if (typeof(product.quantity) !== 'number'){
-            throw new TypeError('Type error')
-        }
-        console.log(product)
-    }
-    catch (error){
-        console.log(error.message)
-    }
-    console.log('Purchase is already done')
-}
-buyProduct(product)
+getUsers()
