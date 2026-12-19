@@ -1362,10 +1362,58 @@
 //     .then(result => result.json())
 //     .then(info => console.log(info))
 
-async function getUsers() {
-    let response = await fetch('https://jsonplaceholder.typicode.com/users')
-    let info = await response.json()
-    let newData = info.filter(user => user.name.startsWith('C'))
-    console.log(info)
+// async function getUsers() {
+//     let response = await fetch('https://jsonplaceholder.typicode.com/users')
+//     let info = await response.json()
+//     let newData = info.filter(user => user.name.startsWith('C'))
+//     console.log(info)
+// }
+// getUsers()
+
+// async function getUsers() {
+//     try{
+//         let response = await fetch('https://jsonplaceholder.typicode.com/users/1')
+//         if (!response.ok){
+//             throw new Error('Пользователь не найден')
+//         }
+//         let user = response.json()
+//         console.log(user)
+//     }
+//     catch (error){
+//         console.error(error)
+//     }
+// }
+// getUsers()
+
+// async function getPosts() {
+//     try{
+//         let response = await fetch('https://jsonplaceholder.typicode.com/posts')
+//         if(!response.ok){
+//             throw new Error('Пост не найден')
+//         }
+//         let info = await response.json()
+//         console.log(info.length)
+//         let headPost = info.map((head, index) => {
+//             console.log(`Post ${index+1}: ${head.title}`)
+//         })
+//     }
+//     catch(error){
+//         console.error(error)
+//     }
+// }
+// getPosts()
+
+async function getPost(id) {
+    try{
+        let response = await fetch(`https://jsonplaceholder.typicode.com/posts/${id}`)
+        if(!response.ok){
+            throw new Error('Пост не найден')
+        }
+        let info = await response.json()
+        console.log(info.title, info.body)
+    }
+    catch(error){
+        console.error(error)
+    }
 }
-getUsers()
+getPost(1)
