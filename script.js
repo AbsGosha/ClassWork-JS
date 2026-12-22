@@ -1403,17 +1403,125 @@
 // }
 // getPosts()
 
-async function getPost(id) {
-    try{
-        let response = await fetch(`https://jsonplaceholder.typicode.com/posts/${id}`)
-        if(!response.ok){
-            throw new Error('Пост не найден')
-        }
-        let info = await response.json()
-        console.log(info.title, info.body)
+// async function getPost(id) {
+//     try{
+//         let response = await fetch(`https://jsonplaceholder.typicode.com/posts/${id}`)
+//         if(!response.ok){
+//             throw new Error('Пост не найден')
+//         }
+//         let info = await response.json()
+//         console.log(info.title, info.body)
+//     }
+//     catch(error){
+//         console.error(error)
+//     }
+// }
+// getPost(1)
+
+// class User{
+//     constructor(name, age){
+//         this.name = name
+//         this.age = age
+//     }
+//     info(){
+//         console.log(`Name: ${this.name}, age: ${this.age}`)
+//     }
+// }
+// let user1 = new User('Ivan', 20)
+// let user2 = new User('bob', 30)
+// console.log(user1)
+// user1.info() 
+
+// class Animal{
+//     constructor(name,age){
+//         this.name = name
+//         this.age = age
+//     }
+//     speak(){
+//         console.log(`${this.name} speaking`)
+//     }
+//     static count(){
+//         console.log(10)
+//     }
+// }
+// class Cat extends Animal{
+//     constructor(name, age, color){
+//         super(name, age)
+//         this.color = color
+//     }
+//     speak(){
+//         console.log(this.name + ' мяукает')
+//     }
+// }
+// class Dog extends Animal{
+//     constructor(name, age, breed){
+//         super(name, age)
+//         this.breed = breed
+//     }
+//     speak(){
+//         console.log(this.name + ' гавкает')
+//     }
+// }
+// class Parrot extends Animal{
+//     constructor(name, age){
+//         super(name, age)
+//     }
+// }
+// class Bear extends Animal{}
+// let cat = new Cat('barsik', 10, 'black')
+// let dog = new Dog('leshiy', 5, 'germany')
+// let parrot = new Parrot('innokentiy', 10)
+// let bear = new Bear('kolya', 20)
+// cat.speak()
+// dog.speak()
+// parrot.speak()
+// bear.speak()
+// Animal.count()
+
+// class Account{
+//     constructor(email, password){
+//         this.email = email
+//         this.password = password
+//     }
+//     #numberPassport = 1111
+//     set validEmail(value){
+//         if(!value.includes('@')){
+//             throw new Error ('Email is wrong')
+//         }
+//         else{
+//             this.email = value
+//         }
+//     }
+//     get info(){
+//         console.log(this.email, this.password)
+//     }
+// }
+// let account = new Account ('qwerty@mail.ru', 1234)
+// account.validEmail = 'ytrew@.ru'
+// account.info
+// console.log(account.email)
+
+class Book{
+    constructor(title, author){
+        this.title = title
+        this.author = author
     }
-    catch(error){
-        console.error(error)
+    describe(){
+        console.log(`${this.title} - ${this.author}`)
     }
 }
-getPost(1)
+let book1 = new Book('dybrovskiy', 'pushkin')
+let book2 = new Book('mumu', 'turgenev')
+book1.describe()
+book2.describe()
+class EBook extends Book{
+    constructor(title, author, format){
+        super(title, author)
+        this.format = format
+    }
+    describe(){
+        console.log(`${this.title} - ${this.author} ${this.format}`)
+    }
+}
+let ebook = new EBook('rusalochka', 'andersen', 'electronniy')
+ebook.describe()
