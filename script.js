@@ -1501,27 +1501,72 @@
 // account.info
 // console.log(account.email)
 
-class Book{
-    constructor(title, author){
-        this.title = title
-        this.author = author
+// class Book{
+//     constructor(title, author){
+//         this.title = title
+//         this.author = author
+//     }
+//     describe(){
+//         console.log(`${this.title} - ${this.author}`)
+//     }
+// }
+// let book1 = new Book('dybrovskiy', 'pushkin')
+// let book2 = new Book('mumu', 'turgenev')
+// book1.describe()
+// book2.describe()
+// class EBook extends Book{
+//     constructor(title, author, format){
+//         super(title, author)
+//         this.format = format
+//     }
+//     describe(){
+//         console.log(`${this.title} - ${this.author} ${this.format}`)
+//     }
+// }
+// let ebook = new EBook('rusalochka', 'andersen', 'electronniy')
+// ebook.describe()
+
+async function getProduct(id){
+    try{
+        let response = await fetch(`https://fakestoreapi.com/products/${id}`)
+        if(!response.ok){
+            throw new Error('Product is not found')
+        }
+        else{
+            let info = await response.json()
+            if(!info.id){
+                console.log('Product is not found')
+            }
+            else{
+                console.log(`Title: ${info.title} \nPrice: ${info.price}, \nDescription: ${info.description}, \nCategory: ${info.category}, \nRating: rate: ${info.rating.rate} count: ${info.rating.count}`)
+            }
+        }
     }
-    describe(){
-        console.log(`${this.title} - ${this.author}`)
+    catch(error){
+        console.log(error.message)
+    }
+    console.log('Loading finish')
+}
+getProduct(1)
+
+class Product{
+    constructor(name, price, category){
+        this.name = name
+        this.price = price
+        this.category = category
+    }
+    getInfo(){
+        return`${this.name}, ${this.price}, ${this.category}`
+    }
+    applyDiscount(percent){
+        this.price -= (this.price * percent) / 100
     }
 }
-let book1 = new Book('dybrovskiy', 'pushkin')
-let book2 = new Book('mumu', 'turgenev')
-book1.describe()
-book2.describe()
-class EBook extends Book{
-    constructor(title, author, format){
-        super(title, author)
-        this.format = format
-    }
-    describe(){
-        console.log(`${this.title} - ${this.author} ${this.format}`)
-    }
-}
-let ebook = new EBook('rusalochka', 'andersen', 'electronniy')
-ebook.describe()
+let product1 = new Product('bread', 200, 'vipechka')
+console.log(product1.getInfo())
+product1.applyDiscount(25)
+console.log(product1.getInfo())
+let product2 = new Product('milk', 300, 'molochka')
+console.log(product2.getInfo())
+product2.applyDiscount(50)
+console.log(product2.getInfo())
